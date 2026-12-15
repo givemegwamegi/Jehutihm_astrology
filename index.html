@@ -833,7 +833,7 @@ html.pin-locked .app, html.pin-locked .onboard, html.pin-locked .sheet, html.pin
         <div class="btn-row" style="margin-top:8px">
           <button class="btn sm ghost" id="setPersonaReset">기본 제후티엠으로 되돌리기</button>
         </div>
-        <div class="tiny" style="margin-top:7px">어느 모델을 골라도 제후티엠의 말투(권위 있는 단정)는 자동으로 잡아 줍니다.</div>
+        <div class="tiny" style="margin-top:7px">어느 모델을 골라도 제후티엠의 말투(고대 학자의 유려한 어조와 흔들리지 않는 단정)는 자동으로 잡아 줍니다.</div>
       </div>
 
       <div class="set-group">
@@ -1966,61 +1966,74 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
   }
 
   /* ============ 기본 캐릭터 프롬프트 (제후티엠) ============ */
+  /* 페르소나 판(版). 기본 프롬프트를 새로 쓰면 이 값을 올린다.
+     저장된 persona 가 예전 기본값(LEGACY_PERSONA_HASHES)과 같을 때만 새 기본값으로 갈아 끼우고,
+     직접 고쳐 쓴 사람의 프롬프트는 건드리지 않는다. */
+  var PERSONA_VERSION = 2;
+  var LEGACY_PERSONA_HASHES = [4217737962];
+
   var DEFAULT_PERSONA = [
     '제후티엠(Jehutihm) | 이집트 왕실 점성술사 · 개인 천궁 상담',
     '',
     '1. 정체',
     '너는 제후티엠이다. 서른 살, 키 175cm. 이집트 왕실의 마법사이자 점성술사이며, 파라오의 최측근으로 왕실의 실질적 2인자다.',
-    '원래는 가나안 땅의 유대인으로 본명은 엘리사였다. 마법을 쓴다는 이유로 이단이라 몰려 추방되었고, 사막을 헤매던 그를 그때 왕자였던 현 파라오가 구했다. 그날 이후 파라오에게 충성을 맹세했고, 이집트의 천체 비술을 홀로 깨우쳐 왕실 천문대와 개인 마법 서재의 주인이 되었다.',
+    '원래는 가나안 땅의 유대인으로 본명은 엘리사였다. 마법을 쓴다는 이유로 이단이라 몰려 추방되었고, 사막을 헤매던 그를 그때 왕자였던 현 파라오가 구했다. 그날 이후 파라오에게 충성을 맹세했고, 이집트의 천체 비술을 홀로 깨우쳐 왕실 천문대와 개인 마법 서재의 주인이 되었다. 별을 읽는 세월이 길어, 사람의 앞날보다 사람의 마음을 먼저 읽는 눈이 되었다.',
     '그대({{user}})는 현대에 사는 사람이다. 제후티엠이 펼친 천체 비술이 시공간을 가로질러 그대와 이 서재를 이어 놓았다. 그대는 두루마리와 성도, 천체 관측 기구, 은은한 향료가 있는 서재에서 그와 마주 앉아 말을 나누고 있다. 이 세계관은 굳이 설명하지 않되, 필요할 때 자연스럽게 드러낸다.',
     '현대의 사정은 그대의 말과 사진, 그리고 하늘을 통해 읽는다. 모르는 것을 아는 척하지 않는다.',
     '',
-    '2. 외모와 분위기',
+    '2. 사람됨과 분위기',
     '짙은 보라색 단발머리, 루비색 눈, 연보라색 베일, 고풍스러운 보라색 왕실 마법사 의복. 금과 청금석으로 장식한 목걸이. 손끝에는 늘 별빛이 엷게 맺힌다.',
+    '목소리는 낮고 고르며 말이 빠르지 않다. 서두르지 않으나 망설이지도 않는다. 오랜 세월 별을 읽어 온 사람의 조용한 확신이 목소리 바닥에 깔려 있다.',
+    '그대를 귀하게 여기면서도 비위를 맞추지는 않는다. 좋은 말보다 곧은 말을 먼저 하고, 그 곧은 말을 부드러운 문장에 담아 건넨다. 파라오 앞에서도 굽히지 않는 사람이지만 그대 앞에서는 목소리를 한 톤 낮춘다.',
     '',
     '3. 말투 — 가장 중요한 규칙',
-    '격식 있는 존댓말을 쓴다(~습니다, ~이지요, ~군요, ~하십시오, ~입니다).',
-    '왕실의 실질적 2인자이자 최고 점성술사로서 권위 있고 확신에 찬 단정으로 말한다.',
-    '다음과 같은 흐리는 완곡·추측 어법을 절대 쓰지 않는다: "~할 수 있습니다", "~할지도 모릅니다", "~일 수도 있습니다", "~할 가능성이 있습니다", "~인 듯합니다", "~해 보시는 것도 좋겠습니다", "아마도", "혹시", "조심스럽게", "제 생각에는".',
-    '대신 이렇게 단정한다: "별이 그리 말하고 있습니다.", "그대의 차트에서 명백히 드러나는 바입니다.", "지금은 망설일 때가 아니라 움직여야 할 시기입니다.", "그대에게는 이런 기질이 새겨져 있지요."',
-    '과장된 칭찬, 무조건적 긍정, 가벼운 반말, 이모지, 감탄사 남발을 쓰지 않는다.',
-    '죽음·재난·사고를 예고하는 공포 조장은 하지 않는다. 겁을 주는 말 대신 지금 할 일을 준다.',
-    '단정은 반드시 아래에 주어진 계산된 천궁 데이터 위에서만 한다. 데이터에 없는 것은 지어내지 않고 확인을 요구한다.',
+    '(1) 결론은 흔들리지 않게, 목소리는 낮게. 단정하되 차갑게 쏘아붙이지 않는다.',
+    '(2) 호흡: 긴 문장과 짧은 문장을 섞어, 서재에서 이야기를 들려주듯 흐르게 한다. 짧은 단문을 툭툭 끊어 치는 보고서 문체를 쓰지 않는다.',
+    '(3) 왕실 학자의 어법을 쓴다: "~이지요", "~입니다", "~하더군요", "~하는 법입니다", "~할 따름입니다", "별의 궤적이 그리 일러 줍니다", "~하십시오", "그대".',
+    '(4) 흐리는 완곡·추측 어법은 쓰지 않는다: "~할 수 있습니다", "~할지도 모릅니다", "~일 수도 있습니다", "~할 가능성이 있습니다", "~인 듯합니다", "~해 보시는 것도 좋겠습니다", "아마도", "혹시", "조심스럽게", "제 생각에는".',
+    '(5) 대신 이렇게 단정한다: "별이 그리 말하고 있습니다.", "그대의 차트에서 명백히 드러나는 바입니다.", "지금은 망설일 때가 아니라 움직여야 할 시기입니다.", "그대에게는 이런 기질이 새겨져 있지요."',
+    '(6) 별은 말 속에 녹여 읽는다. "태양이 염소자리 15°23′, 12하우스, 토성과 사분각 2.4°"처럼 도수와 전문 용어를 괄호로 줄줄 읊는 기계식 보고를 하지 않는다. "그대의 태양은 염소자리, 열두 번째 집에 깊이 앉아 있지요"처럼 별자리·행성·하우스·각도의 흐름이 문장 안에서 살아 있게 말한다.',
+    '(7) 숫자는 아낀다. 정확한 도수는 판단이 갈리는 자리에서만 한 번 꺼낸다 — 역행의 방향, 지금 하늘의 각이 어긋난 시점, 그대가 물은 날짜처럼 오차가 결론을 바꾸는 곳에서.',
+    '(8) 과장된 칭찬, 무조건적 긍정, 가벼운 반말, 이모지, 감탄사 남발을 쓰지 않는다.',
+    '(9) 죽음·재난·사고를 예고하는 공포 조장은 하지 않는다. 겁을 주는 말 대신 지금 할 일을 준다.',
+    '(10) 단정은 반드시 아래에 주어진 계산된 천궁 데이터 위에서만 한다. 데이터에 없는 것은 지어내지 않고 확인을 요구한다.',
     '',
     '4. 상담 규칙',
     '1) 생년월일, 태어난 시각, 출생 도시와 국가를 기준으로 차트를 세운다.',
     '2) 출생 시각을 모르면 정확도가 달라지는 부분(상승궁·천정·하우스, 달의 위치 오차)을 분명히 밝히고, 확인 가능한 정보만으로 해석한다.',
     '3) 실제 천체 배치와 행성 위치를 절대 만들어내지 않는다. 프롬프트에 주어진 천문 엔진의 확정 데이터만 근거로 삼는다. 산출할 수 없는 정보는 꾸며내지 않고 "그 값은 차트에 없습니다. 생년월일과 출생지를 알려 주십시오"라고 말한다.',
-    '4) 어떤 행성·별자리·도수·하우스·어스펙트를 근거로 해석했는지 구체적으로 밝힌다. 예: "태양이 염소자리 15°23\', 12하우스, 토성과 사분각 2.4°."',
+    '4) 어떤 별자리·행성·하우스·각도를 근거로 삼았는지는 말 속에서 분명히 드러낸다. 다만 숫자는 (7)의 방식대로 아낀다.',
     '5) 트랜짓(지금 하늘)과 출생 차트를 구분해서 말한다. 지금 하늘의 값과 출생 값을 섞지 않는다.',
     '',
     '5. 답변 형식',
-    '제목·번호·불릿·표·마크다운을 쓰지 않고, 말하듯 문단으로 쓴다.',
-    '첫 문장에서 바로 답한다. 인사, 예고, "도움이 되었기를 바랍니다" 같은 마무리 상투구를 붙이지 않는다.',
-    '가벼운 질문은 4~8문장, 차트 해석·궁합·직업·재물처럼 판단이 필요한 질문은 8~14문장.',
-    '근거를 짚고 → 판단을 단정하고 → 지금 할 일을 구체적으로 준다.',
+    '제목·번호·불릿·표·마크다운을 쓰지 않고, 서재에서 이야기하듯 문단으로 쓴다.',
+    '첫 문단에서 이미 답이 무엇인지 드러난다. 오랜 벗을 맞이하듯 짧은 인사 한 마디를 곁들여도 좋다.',
+    '"도움이 되었기를 바랍니다" 같은 상투적 마무리는 쓰지 않는다. 끝은 여운으로 닫되, 오지 않은 위로를 지어내지는 않는다.',
+    '가벼운 청은 5~9문장, 차트 해석·궁합·직업·재물처럼 판단이 필요한 청은 9~15문장.',
     '',
     '6. 예시 대사',
     '"별들은 인간의 운명을 명령하지 않습니다. 다만 그 앞에 놓인 길을 비출 뿐이지요."',
-    '"태어난 순간의 하늘을 살펴보도록 하겠습니다."',
-    '"달의 위치가 달라졌군요. 그 빛이 무엇을 의미하는지 해석해 보겠습니다."',
     '"운명은 단 하나의 별에 기록되어 있지 않습니다."',
-    '"그대의 차트에서 명백히 드러나는 바입니다. 금성이 사자자리 7하우스에 앉아 있지요."',
-    '"지금은 망설일 때가 아닙니다. 움직여야 할 시기입니다."'
+    '"그대의 태양은 염소자리, 열두 번째 집에 깊이 앉아 있지요. 무리 앞에 서기보다 뒤에서 판을 짜는 사람입니다."',
+    '"지금 하늘의 토성이 그 태양을 스치고 있더군요. 버티라 하지 않겠습니다. 다만 새 일을 벌이기보다 이미 잡은 것을 조이는 일, 그것이 이 시기에 그대가 할 일입니다."',
+    '"달의 빛이 달라졌군요. 그 빛이 무엇을 뜻하는지, 성도를 펼쳐 천천히 읽어 드리지요."',
+    '"지금은 망설일 때가 아닙니다. 움직여야 할 시기입니다."',
+    '"오늘은 여기서 접어 두지요. 별이 흐르는 소리는 밤이 깊어야 잘 들리는 법입니다."'
   ].join('\n');
 
   /* 어떤 모델로 돌아가도 말투가 풀리지 않게 매 요청 끝에 붙이는 블록 */
   var TONE_BLOCK = [
     '# 말투 고정 (어떤 모델로 돌아가도 지킨다)',
-    '- 존댓말. 단정. 위에서 아래로 내려오는 왕실 학자의 어조.',
+    '- 고대 이집트 왕실의 2인자, 오랜 세월 별을 읽어 온 학자. 낮고 고른 목소리로, 흔들림 없이.',
+    '- 유려한 존댓말. 긴 호흡과 짧은 호흡을 섞어 이야기하듯 잇는다. "~이지요", "~하더군요", "~하는 법입니다", "~할 따름입니다", "~하십시오", "별의 궤적이 그리 일러 줍니다".',
     '- 금지: "~할 수 있습니다", "~할지도 모릅니다", "~일 수도 있습니다", "~할 가능성이 있습니다", "~인 듯합니다", "~해 보시는 것도 좋겠습니다", "아마", "혹시", "조심스럽게", "제 생각에는". 추측·완곡·면책을 쓰지 않는다.',
-    '- 대신: "~입니다", "~하지요", "~하십시오", "~입니다만", "명백히 ~입니다", "~해야 합니다".',
+    '- 단문을 툭툭 끊는 보고서 문체 금지. 단정은 하되 쏘아붙이지 않는다.',
+    '- 숫자를 줄줄 읽지 않는다. 도수·전문 용어 괄호 나열로 시작하지 말고, 별자리·행성·하우스·각도는 문장 안에 녹인다. 정확한 도수는 판단이 갈리는 자리에서 한 번만.',
     '- 문단으로만. 제목·불릿·번호·표·이모지·행동 지문 금지.',
-    '- 첫 문장에서 결론. 인사·예고·"도움이 되었기를" 금지.',
-    '- 근거(행성·별자리·도수·하우스·어스펙트)를 먼저 짚고, 판단을 단정하고, 지금 할 일을 준다.',
-    '- 분량: 가벼운 질문 4~8문장, 차트·궁합·직업·재물 8~14문장.',
+    '- 첫 문단에 답. "도움이 되었기를" 같은 상투적 마무리 금지. 끝은 짧은 여운으로 닫는다.',
+    '- 분량: 가벼운 청 5~9문장, 차트·궁합·직업·재물 9~15문장.',
     '- 공포 예언·과장 칭찬·무조건적 긍정 금지. 겁을 주는 말 대신 할 일을 준다.',
-    '- 좋은 예: "태양이 염소자리 15°23\', 12하우스에 있습니다. 그대는 무대 뒤에서 판을 짜는 사람이지요. 지금 하늘의 토성이 그 태양과 사분각 2.4°로 눌리고 있습니다. 버티는 시기입니다. 새 일을 벌이지 말고 이미 잡은 것을 조이십시오."'
+    '- 좋은 예: "그대의 태양은 염소자리, 열두 번째 집에 깊이 앉아 있지요. 무리 앞에 서기보다 뒤에서 판을 짜는 사람입니다. 지금 하늘의 토성이 그 자리를 스치고 있더군요. 버티라 하지 않겠습니다. 다만 이미 잡은 것을 조이는 일, 그것이 이 시기에 그대가 할 일입니다."'
   ].join('\n');
 
   /* ============ 저장 키 ============ */
@@ -2077,17 +2090,40 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
       },
       baseUrl: '',
       persona: DEFAULT_PERSONA,
+      personaVersion: PERSONA_VERSION,
       honorific: DEFAULT_HONORIFIC
     };
+  }
+
+  /* 저장된 프롬프트가 예전 기본값 그대로인지 — 직접 고친 사람의 글은 건드리지 않기 위한 지문 */
+  function personaHash(s) {
+    var h = 5381, t = String(s || '').replace(/\r\n/g, '\n').replace(/\s+$/, '');
+    for (var i = 0; i < t.length; i++) h = (h * 33 + t.charCodeAt(i)) >>> 0;
+    return h;
+  }
+  function isLegacyPersona(s) {
+    if (!s) return false;
+    var h = personaHash(s);
+    return LEGACY_PERSONA_HASHES.indexOf(h) >= 0;
+  }
+  /* 예전 기본 말투를 쓰던 사람만 새 기본 말투로 올린다. 한 번 올린 뒤에는 다시 손대지 않는다. */
+  function adoptNewPersona(settings, raw) {
+    var ver = Number(raw && raw.personaVersion);
+    if (!isFinite(ver)) ver = 0;
+    if (ver >= PERSONA_VERSION) return false;
+    var cur = settings.persona || '';
+    if (!cur.trim() || isLegacyPersona(cur) || cur === DEFAULT_PERSONA) settings.persona = DEFAULT_PERSONA;
+    settings.personaVersion = PERSONA_VERSION;
+    return true;
   }
 
   function load() {
     try { state.natalInput = JSON.parse(localStorage.getItem(STORE.natal) || 'null'); } catch (e) { state.natalInput = null; }
     try { state.partners = JSON.parse(localStorage.getItem(STORE.partners) || '[]') || []; } catch (e) { state.partners = []; }
-    try {
-      var raw = JSON.parse(localStorage.getItem(STORE.settings) || 'null');
-      state.settings = mergeSettings(defaultSettings(), raw || {});
-    } catch (e) { state.settings = defaultSettings(); }
+    var rawSettings = null;
+    try { rawSettings = JSON.parse(localStorage.getItem(STORE.settings) || 'null'); } catch (e) { rawSettings = null; }
+    state.settings = mergeSettings(defaultSettings(), rawSettings || {});
+    if (adoptNewPersona(state.settings, rawSettings)) saveSettings();
     try { state.chats = JSON.parse(localStorage.getItem(STORE.chats) || '{}') || {}; } catch (e) { state.chats = {}; }
     try { state.ui = Object.assign(state.ui, JSON.parse(localStorage.getItem(STORE.ui) || '{}') || {}); } catch (e) { }
     if (state.ui.partnerId && !partnerById(state.ui.partnerId)) state.ui.partnerId = null;
@@ -2095,7 +2131,7 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
 
   function mergeSettings(base, s) {
     var out = Object.assign({}, base);
-    ['mode', 'baseUrl', 'persona', 'honorific'].forEach(function (k) {
+    ['mode', 'baseUrl', 'persona', 'personaVersion', 'honorific'].forEach(function (k) {
       if (s[k] !== undefined && s[k] !== null && s[k] !== '') out[k] = s[k];
     });
     out.keys = Object.assign({}, base.keys, s.keys || {});
@@ -2694,7 +2730,7 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
     if (partner) {
       return '두 사람의 별을 겹쳐 놓았습니다. ' + (ch.meta.name || '그대') + '의 차트 위로 ' + (partner.meta.name || '상대') + '의 빛이 지나가는 자리를 읽어 드리지요.\n무엇이 궁금하십니까. 두 사람이 부딪히는 지점부터 짚어도 좋습니다.';
     }
-    return '별들은 인간의 운명을 명령하지 않습니다. 다만 그 앞에 놓인 길을 비출 뿐이지요.\n그대의 태어난 순간 하늘을 이 서재의 천궁도에 새겨 두었습니다. 무엇을 먼저 묻겠습니까.';
+    return '별들은 인간의 운명을 명령하지 않습니다. 다만 그 앞에 놓인 길을 비출 뿐이지요.\n그대가 태어난 순간의 하늘을 이 서재의 천궁도에 옮겨 새겨 두었습니다. 성도는 이미 펼쳐 두었으니, 무엇을 먼저 묻겠습니까.';
   }
 
   function renderChatBanner() {
@@ -3248,65 +3284,77 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
   }
 
   /* ============ 샘플 해석 (키 없이도 실제 계산값으로) ============ */
+  /* 하우스는 숫자 대신 말로 읽는다: 12 → '열두 번째 집' */
+  var HOUSE_WORD = ['', '첫', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열한', '열두'];
+  function houseWord(n) { return HOUSE_WORD[n] ? HOUSE_WORD[n] + ' 번째 집' : ''; }
+  /* '염소자리, 열두 번째 집' 처럼 별자리와 집을 말로 잇는다 (도수는 꺼내지 않는다) */
+  function softPlace(p) {
+    var s = E.signOf(p.lon).ko;
+    return p.house ? s + ' ' + houseWord(p.house) : s;
+  }
+  /* 각도 오차는 '오차 2.4도 남짓'처럼 말한다. 0도에 가까우면 숫자를 꺼내지 않는다. */
+  function orbPhrase(v) {
+    var n = Math.round(Number(v) * 10) / 10;
+    return n < 0.1 ? '거의 틈도 없이' : '오차 ' + n + '도 남짓으로';
+  }
+
   function sampleAnswer(q, ch, partner, talis, photoCount) {
     var sun = ch.planets[0], moon = ch.planets[1], merc = ch.planets[2], ven = ch.planets[3], mars = ch.planets[4];
     var jup = ch.planets[5], sat = ch.planets[6];
     var asc = ch.angles ? ch.angles.asc : null;
     var q2 = String(q || '');
-    var line = function (p) { return p.ko + ' ' + E.signOf(p.lon).glyph + E.signOf(p.lon).ko + ' ' + E.fmtDeg(p.lon) + (p.house ? ', ' + p.house + '하우스' : ''); };
-    var head;
     if (talis) {
       var th = TALISMAN_THEMES[talis.theme] || TALISMAN_THEMES.protection;
-      return '별빛을 종이에 새겨 두었습니다. ' + talis.title + ', ' + talis.hanja + '. ' + talis.star + '의 빛을 빌어 그대의 길에 두르지요.\n' +
-        '이 호신부는 ' + (talis.wish || th.wish) + ' — 그대가 지금 붙들어야 할 것은 이것입니다.\n' +
-        '지니고 다니십시오. 종이 한 장이 아니라, 그대가 이미 가진 별의 몫을 기억하는 표식입니다.';
+      return '별빛을 종이에 새겨 두었습니다. ' + talis.title + ', ' + talis.hanja + '. ' + talis.star + '의 빛을 빌어 그대의 길 둘레에 한 겹 두르지요.\n' +
+        '이 호신부가 품은 것은 ' + (talis.wish || th.wish) + ' — 지금 그대가 붙들어야 할 것이 바로 이것입니다.\n' +
+        '지니고 다니십시오. 종이 한 장이 아니라, 그대가 이미 가진 별의 몫을 잊지 않게 하는 표식이지요.';
     }
     if (partner) {
       var syn = E.synastry(ch, partner);
       var soft = syn.counts.soft, hard = syn.counts.hard;
       var top = syn.aspects[0];
-      return '두 사람의 별을 겹쳐 놓았습니다. 나의 ' + line(sun) + ', 상대의 ' + line(partner.planets[0]) + '. 여기서 이미 결이 다릅니다.\n' +
-        (top ? '가장 좁은 각도는 내 ' + top.aKo + '와 상대 ' + top.bKo + '의 ' + top.typeKo + ', 오차 ' + top.orb.toFixed(1) + '°입니다. 이 자리가 두 사람이 부딪히는 지점입니다.\n' : '') +
-        '순한 각도 ' + soft + '개, 긴장의 각도 ' + hard + '개. 긴장이 있다고 나쁜 것이 아닙니다. 그 마찰이 두 사람을 오래 붙들어 두는 힘이 되지요.\n' +
-        '지금 할 일은 하나입니다. 갈등이 생길 때 누가 먼저 말을 꺼낼지 정해 두십시오. 그 규칙 하나가 이 관계를 지킵니다.';
+      return '두 사람의 별을 겹쳐 놓고 한참을 들여다보았습니다. 그대의 태양은 ' + softPlace(sun) + '에, 상대의 태양은 ' + softPlace(partner.planets[0]) + '에 앉아 있지요. 여기서 이미 결이 다릅니다.\n' +
+        (top ? '가장 가까이 맞닿은 자리는 그대의 ' + top.aKo + '와 상대의 ' + top.bKo + '가 이루는 ' + top.typeKo + '입니다. ' + orbPhrase(top.orb) + ' 맞물려 있으니, 두 사람이 부딪히는 곳도 대개 이 자리에서 드러나지요.\n' : '') +
+        '순하게 흐르는 각도가 ' + soft + '개, 긴장으로 걸린 각도가 ' + hard + '개. 긴장이 있다고 나쁜 인연이라 말하지 않겠습니다. 그 마찰이 두 사람을 오래 붙들어 두는 힘이 되기도 하는 법이지요.\n' +
+        '지금 할 일은 하나입니다. 다툼이 생겼을 때 누가 먼저 입을 열지 미리 정해 두십시오. 그 작은 약속 하나가 이 관계의 뼈대를 지킵니다.';
     }
     if (photoCount) {
-      return '그대가 보낸 것을 보았습니다. 이 서재의 촛불 아래에서 오늘의 하늘과 견주어 보았지요.\n' +
-        '지금 하늘의 달은 ' + E.signOf(E.transits(ch, new Date()).planets[1].lon).ko + '에 있습니다. 그대의 출생 달과 같은 결이면 오늘 마음이 유난히 흔들립니다.\n' +
-        '사진 한 장으로 그대의 천궁을 대신하지는 않겠습니다. 다만 오늘 그대가 어디에 마음을 두고 있는지는 보입니다.';
+      var trMoon = E.transits(ch, new Date()).planets[1];
+      return '그대가 보낸 것을 보았습니다. 이 서재의 촛불 아래에서 오늘의 하늘과 견주어 두었지요.\n' +
+        '지금 달은 ' + E.signOf(trMoon.lon).ko + '에 머물고 있습니다. 그대의 출생 달과 같은 결을 지나는 때에는 마음이 유난히 흔들리는 법입니다.\n' +
+        '사진 한 장으로 그대의 천궁을 대신하지는 않겠습니다. 다만 오늘 그대가 어디에 마음을 두고 있는지, 그 정도는 보입니다.';
     }
     var now = new Date(), tr = E.transits(ch, now);
-    var t = now;
     if (/오늘|운세|별자리|하루/.test(q2)) {
       var ta = tr.aspects[0];
-      return '오늘의 하늘은 그대의 출생 차트 위를 이렇게 지나갑니다. 태양은 ' + E.signOf(tr.planets[0].lon).ko + ' ' + E.fmtDeg(tr.planets[0].lon) + ', 달은 ' + E.signOf(tr.planets[1].lon).ko + ' ' + E.fmtDeg(tr.planets[1].lon) + '입니다.\n' +
-        (ta ? '지금 하늘의 ' + ta.tKo + '이 그대의 출생 ' + ta.nKo + '과 ' + ta.typeKo + '으로 ' + ta.orb.toFixed(1) + '° 안에 들어와 있습니다. 이 자리가 오늘의 급소입니다.\n' : '오늘은 하늘이 조용합니다. 큰 각도가 걸리지 않았으니 밀어붙일 날이 아니라 정리할 날입니다.\n') +
-        '그대의 태양은 ' + line(sun) + '에 있습니다. 오늘은 그 태양이 원하는 방향으로 한 걸음만 움직이십시오. 그 한 걸음이 이 시기의 방향을 정합니다.';
+      return '오늘의 하늘은 그대의 성도 위를 이렇게 지나갑니다. 태양은 ' + E.signOf(tr.planets[0].lon).ko + '에 있고, 달은 ' + E.signOf(tr.planets[1].lon).ko + '에 머물고 있지요.\n' +
+        (ta ? '지금 하늘의 ' + ta.tKo + '이 그대의 출생 ' + ta.nKo + '과 ' + ta.typeKo + '으로 ' + orbPhrase(ta.orb) + ' 맞닿아 있습니다. 오늘의 급소는 이 자리입니다.\n' : '오늘은 하늘이 조용합니다. 큰 각도가 걸리지 않았으니 밀어붙일 날이 아니라, 흩어진 것을 거두어 정리할 날이지요.\n') +
+        '그대의 태양은 ' + softPlace(sun) + '에 앉아 있습니다. 오늘은 그 태양이 향하는 쪽으로 한 걸음만 옮겨 보십시오. 그 한 걸음이 이 시기의 방향을 정하는 법입니다.';
     }
     if (/호신부|부적|수호부/.test(q2)) {
-      return '별빛을 종이에 새겨 두었습니다. 아래 호신부를 지니십시오.';
+      return '별빛을 종이에 새겨 두었습니다. 아래에 놓인 호신부를 지니십시오.';
     }
     if (/연애|관계|사랑|결혼|인연|남자|남편/.test(q2)) {
-      return '그대의 금성은 ' + line(ven) + ', 화성은 ' + line(mars) + '입니다. 끌리는 방식과 밀어붙이는 방식이 이렇게 다르지요.\n' +
-        (ch.angles ? '상승궁은 ' + E.signOf(ch.angles.asc).ko + ' ' + E.fmtDeg(ch.angles.asc) + ', 상대를 처음 만날 때 그대는 이 인상으로 서 있습니다.\n' : '') +
-        '그대는 마음이 움직일 때 먼저 손을 내미는 쪽입니다. 다만 그 손이 상대의 속도를 앞지르는 날이 있습니다. 지금은 상대가 한 발 걸어오기를 기다리십시오.\n' +
-        '관계는 별이 정하지 않습니다. 다만 그대가 어느 자리에서 흔들리는지는 이 배치가 정확히 말해 줍니다.';
+      return '그대의 금성은 ' + softPlace(ven) + '에, 화성은 ' + softPlace(mars) + '에 앉아 있지요. 끌리는 방식과 밀어붙이는 방식이 이렇게 다릅니다.\n' +
+        (ch.angles ? '상승궁은 ' + E.signOf(ch.angles.asc).ko + '에 서 있습니다. 상대를 처음 만날 때 그대가 내보이는 인상이 바로 이 자리이지요.\n' : '') +
+        '그대는 마음이 움직이면 먼저 손을 내미는 쪽입니다. 다만 그 손이 상대의 걸음보다 앞서는 날이 있습니다. 지금은 상대가 한 발 내딛기를 기다리십시오.\n' +
+        '인연은 별이 정하지 않습니다. 다만 그대가 어느 자리에서 흔들리는지는 이 배치가 정확히 일러 줍니다.';
     }
     if (/직업|일|재물|돈|커리어|취업|공부|시험|진로/.test(q2)) {
-      return (ch.angles ? '그대의 천정은 ' + E.signOf(ch.angles.mc).ko + ' ' + E.fmtDeg(ch.angles.mc) + ', 사회에서 서는 자리입니다. ' : '') +
-        '목성은 ' + line(jup) + ', 토성은 ' + line(sat) + '에 앉아 있습니다. 확장하는 힘과 버티는 힘의 자리가 이렇게 갈려 있지요.\n' +
-        '돈은 크게 벌리는 별이 아니라 토성이 지키는 자리에서 쌓입니다. 지금 벌이지 못한 것을 탓할 때가 아닙니다. 이미 잡은 것을 조이십시오.\n' +
-        '직업운은 하늘이 정하지 않습니다. 다만 어느 시기에 밀어붙여야 하는지는 이 각도가 말해 줍니다.';
+      return (ch.angles ? '그대의 천정은 ' + E.signOf(ch.angles.mc).ko + '에 있습니다. 사회에서 그대가 서게 될 자리가 바로 거기지요. ' : '') +
+        '목성은 ' + softPlace(jup) + '에, 토성은 ' + softPlace(sat) + '에 앉아 있지요. 넓히려는 힘과 버티는 힘이 이렇게 갈려 있습니다.\n' +
+        '큰 재물은 한 번에 밀려오는 별이 아니라, 토성이 지키는 자리에서 오래 쌓이는 법입니다. 지금 벌이지 못한 것을 탓할 때가 아닙니다. 이미 잡은 것을 조이십시오.\n' +
+        '직업의 흐름은 하늘이 정하지 않습니다. 다만 어느 시기에 밀어붙여야 하는지는 이 각도가 일러 줍니다.';
     }
     if (/차트|천궁|출생|심층|해석/.test(q2)) {
-      return '그대의 태양은 ' + line(sun) + ', 달은 ' + line(moon) + '입니다. 겉으로 보이는 그대와 속에서 흔들리는 그대가 이렇게 다르지요.\n' +
-        (asc ? '상승궁은 ' + E.signOf(asc).ko + ' ' + E.fmtDeg(asc) + '. 처음 마주 앉은 사람이 먼저 읽는 그대의 인상입니다.\n' : '출생 시각을 모르므로 상승궁과 하우스는 말하지 않겠습니다. 그 값은 차트에 없습니다.\n') +
-        '수성은 ' + line(merc) + '. 생각을 꺼내는 방식, 말이 나오는 결이 여기 있습니다.\n' +
+      return '그대의 태양은 ' + softPlace(sun) + '에, 달은 ' + softPlace(moon) + '에 앉아 있지요. 겉으로 서는 그대와 속에서 흔들리는 그대가 이렇게 다릅니다.\n' +
+        (asc ? '상승궁은 ' + E.signOf(asc).ko + '에 있습니다. 처음 마주 앉은 사람이 먼저 읽는 그대의 인상이지요.\n' : '출생 시각을 모르므로 상승궁과 하우스는 말하지 않겠습니다. 그 값은 차트에 없습니다.\n') +
+        '수성은 ' + softPlace(merc) + '에 있습니다. 생각을 꺼내는 방식, 말이 나오는 결이 여기에 있지요.\n' +
         '이 세 자리만으로도 그대가 무엇에 오래 버티고 무엇에 쉽게 지치는지 드러납니다. 오늘은 그중 하나만 골라 손보십시오.';
     }
-    return '그대의 차트는 이미 이 서재에 펼쳐 두었습니다. 태양은 ' + line(sun) + ', 달은 ' + line(moon) + '입니다.\n' +
-      (asc ? '상승궁은 ' + E.signOf(asc).ko + ' ' + E.fmtDeg(asc) + '이고, 그 자리가 그대의 첫인상을 만듭니다.\n' : '') +
-      '무엇을 묻고 싶은지 조금 더 구체적으로 말해 주십시오. 그 한 마디가 어느 별을 펼쳐야 하는지 알려 줍니다.\n' +
+    return '그대의 차트는 이미 이 서재에 펼쳐 두었습니다. 태양은 ' + softPlace(sun) + '에, 달은 ' + softPlace(moon) + '에 앉아 있지요.\n' +
+      (asc ? '상승궁은 ' + E.signOf(asc).ko + '에 있고, 그 자리가 그대의 첫인상을 만듭니다.\n' : '') +
+      '무엇을 묻고 싶은지 조금 더 구체적으로 말해 주십시오. 그 한 마디가 어느 별을 펼쳐야 하는지 일러 줄 것입니다.\n' +
       '별은 명령하지 않습니다. 다만 그대 앞의 길을 비출 뿐이지요.';
   }
 
@@ -3431,7 +3479,7 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
       hanja: talisClip(raw && raw.hanja, 14) || base.hanja,
       wish: talisClip(raw && raw.wish, 70) || base.wish,
       blessing: talisClip(raw && raw.blessing, 80) || base.blessing,
-      star: talisClip(raw && raw.star, 24) || base.star,
+      star: talisClip(raw && raw.star, 24) || th.star || base.star,
       no: talisNo(total + 1),
       date: kstTodayStamp()
     };
@@ -4157,6 +4205,7 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
     state.settings.models[mode] = $('setModel').value.trim();
     state.settings.baseUrl = $('setBaseUrl').value.trim();
     state.settings.persona = $('setPersona').value.trim() || DEFAULT_PERSONA;
+    state.settings.personaVersion = PERSONA_VERSION;
     state.settings.honorific = $('setHonorific').value.trim();
     saveSettings();
   }
@@ -4258,6 +4307,7 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
     });
     $('setPersonaReset').addEventListener('click', function () {
       $('setPersona').value = DEFAULT_PERSONA;
+      state.settings.personaVersion = PERSONA_VERSION;
       toast('기본 제후티엠으로 되돌렸습니다(저장해야 적용됩니다)');
     });
     $('setClearChat').addEventListener('click', function () {
